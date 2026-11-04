@@ -5,9 +5,6 @@ df = pd.read_csv('records.csv')
 # 将timestamp列转换为datetime类型
 df['timestamp'] = pd.to_datetime(df['timestamp'], format='%Y-%m-%d %H:%M:%S.%f')
 
-# 按设备和事件戳排序
-df.sort_values(['device','timestamp'], inplace=True)
-
 # 统计故障次数
 n_faults = (df['event'] == 'FAULT').sum()
 
@@ -15,6 +12,7 @@ n_faults = (df['event'] == 'FAULT').sum()
 mttr, hanging, uptime = [], [], []
 uptime_detail = []                                  # 存储设备在线时间的详细信息
 mttr_single = []                                    # 存储单次MTTR
+unclosed = []                                       # 存储未闭合会话：当天BOOT没等到SHUTDOWN
 
 for device,group in df.groupby('device'):           # 一台设备一台设备地看
     last_fault_time = None                          # 记住这次故障开始时间
@@ -25,6 +23,9 @@ for device,group in df.groupby('device'):           # 一台设备一台设备�
         e = row['event']
 
         if e == 'BOOT':
+            if boot_at is not None:                                             # 上一次BOOT没等到SHUTDOWN
+                unclosed.append({'设备':device, '开机时间':boot_at,
+                                 '观测终点':prev_ts, '原因':'未关机又开机'})
             boot_at = row['timestamp']                # 记住开机时间
 
         elif e == 'FAULT':
@@ -48,7 +49,11 @@ for device,group in df.groupby('device'):           # 一台设备一台设备�
             if boot_at is not None:
                 uptime.append((row['timestamp'] - boot_at).total_seconds())     # 计算在线时间
                 uptime_detail.append({'device':device,'date':row['timestamp'].date(),'hour':(row['timestamp'] - boot_at).total_seconds()/3600})
-                boot_at = None                                 # 清空开机时间
+                boot_at = None  
+        prev_ts = row['timestamp']
+    if boot_at is not None:
+        unclosed.append({'设备': device, '开机时间': boot_at,
+                        '观测终点': group['timestamp'].iloc[-1], '原因':'日志结束'})                             # 清空开机时间
 
 ######################### 统计输出结果 #########################
 
@@ -75,7 +80,7 @@ up = pd.DataFrame(uptime_detail)                                                
 days = up['date'].nunique() 
 
 table = pd.DataFrame({
-    '开机次数': boots.sum(), 
+    '开机次数': boots, 
     '在线天数': up.groupby('device')['date'].nunique(),                                                          
     '总在线时长(小时)': up.groupby('device')['hour'].sum().round(2),
     '日均在线(小时)': up.groupby('device')['hour'].mean().round(2),
@@ -96,6 +101,11 @@ table['在线天数'] = table['在线天数'].round(0).astype(int)
 print(table.to_string())
 print()
 print(f'注：总计行的「在线天数」= 去重日历天数 {days} 天，非上方三行相加（三台同日在线只计 1 天）。')
+print()
+# 未闭合会话
+print(f'未闭合会话: {len(unclosed)}段(未计入总在线时长)')
+if unclosed:
+    print(pd.DataFrame(unclosed).to_string(index=False))
 
 
 
