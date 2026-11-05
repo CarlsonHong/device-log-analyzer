@@ -1,0 +1,587 @@
+2026-10-01 08:20:00.114 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-01 08:20:02.281 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-47
+2026-10-01 09:37:02.754 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-01 10:02:48.089 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1146
+2026-10-01 11:47:48.432 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-01 08:01:00.030 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-01 08:01:02.238 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-64
+2026-10-01 10:55:02.574 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-01 11:17:42.558 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1466
+2026-10-01 13:24:42.459 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-01 13:52:49.777 [INFO] dev=AGV-018 event=RECOVER by=auto duration=43
+2026-10-01 14:52:49.348 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-01 15:00:39.344 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1593
+2026-10-01 15:46:39.389 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-01 16:16:04.618 [INFO] dev=AGV-018 event=RECOVER by=auto duration=734
+2026-10-01 17:19:04.826 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-01 08:01:00.747 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-01 08:01:05.127 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-53
+2026-10-01 08:41:05.300 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-01 09:02:41.370 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1794
+2026-10-01 11:49:41.721 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-01 12:12:45.791 [INFO] dev=AGV-021 event=RECOVER by=auto duration=496
+2026-10-01 13:46:45.875 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-01 13:50:41.284 [INFO] dev=AGV-021 event=RECOVER by=auto duration=808
+2026-10-01 15:18:41.650 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-02 08:11:00.166 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-02 08:11:04.214 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-59
+2026-10-02 08:49:04.650 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-02 09:14:27.167 [INFO] dev=AGV-017 event=RECOVER by=auto duration=531
+2026-10-02 11:32:27.276 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-02 13:23:27.704 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-02 08:17:00.224 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-02 08:17:07.863 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-60
+2026-10-02 09:16:07.841 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-02 08:01:00.824 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-02 08:01:04.274 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-58
+2026-10-02 08:58:04.935 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-03 08:18:00.897 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-03 08:18:07.217 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-60
+2026-10-03 10:19:07.146 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-03 10:28:02.574 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1555
+2026-10-03 13:05:02.764 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-03 13:25:27.370 [INFO] dev=AGV-017 event=RECOVER by=auto duration=847
+2026-10-03 14:41:27.521 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-03 15:07:44.881 [INFO] dev=AGV-017 event=RECOVER by=auto duration=126
+2026-10-03 15:51:44.156 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-03 08:20:00.163 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-03 08:20:08.432 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-49
+2026-10-03 08:56:08.390 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-03 09:12:36.257 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1113
+2026-10-03 11:53:36.696 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-03 12:17:22.768 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1129
+2026-10-03 13:45:22.114 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-03 13:51:15.003 [INFO] dev=AGV-018 event=RECOVER by=auto duration=959
+2026-10-03 15:18:15.780 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-03 15:22:22.305 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1310
+2026-10-03 17:13:22.519 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-03 08:19:00.203 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-03 08:19:03.780 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-59
+2026-10-03 10:57:03.940 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-03 11:08:36.019 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1030
+2026-10-03 11:52:36.951 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-04 08:11:00.899 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-04 08:11:08.314 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-45
+2026-10-04 08:45:08.899 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-04 08:48:19.749 [INFO] dev=AGV-017 event=RECOVER by=auto duration=205
+2026-10-04 10:20:19.835 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-04 08:02:00.778 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-04 08:02:06.128 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-46
+2026-10-04 10:23:06.169 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-04 10:44:18.987 [INFO] dev=AGV-018 event=RECOVER by=auto duration=896
+2026-10-04 11:41:18.951 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-04 08:17:00.773 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-04 08:17:07.205 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-48
+2026-10-04 10:19:07.448 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-04 12:34:07.253 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-04 12:46:09.602 [INFO] dev=AGV-021 event=RECOVER by=auto duration=73
+2026-10-04 14:26:09.235 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-05 08:18:00.225 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-05 08:18:02.724 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-68
+2026-10-05 09:17:02.069 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-05 08:01:00.880 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-05 08:01:04.526 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-68
+2026-10-05 09:32:04.219 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-05 09:57:15.590 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1199
+2026-10-05 11:27:15.248 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-05 08:15:00.826 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-05 08:15:05.096 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-64
+2026-10-05 10:09:05.441 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-06 08:11:00.433 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-06 08:11:05.884 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-56
+2026-10-06 10:07:05.669 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-06 08:20:00.100 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-06 08:20:02.745 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-58
+2026-10-06 09:07:02.196 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-06 09:22:50.432 [INFO] dev=AGV-018 event=RECOVER by=auto duration=317
+2026-10-06 10:28:50.473 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-06 10:31:54.827 [INFO] dev=AGV-018 event=RECOVER by=auto duration=937
+2026-10-06 12:11:54.100 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-06 08:01:00.667 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-06 08:01:06.015 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-44
+2026-10-06 09:01:06.170 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-07 08:13:00.497 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-07 08:13:05.885 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-64
+2026-10-07 08:48:05.388 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-07 09:01:54.948 [INFO] dev=AGV-017 event=RECOVER by=auto duration=573
+2026-10-07 11:17:54.433 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-07 11:43:20.569 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1634
+2026-10-07 14:07:20.194 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-07 14:09:49.753 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1216
+2026-10-07 15:48:49.062 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-07 08:10:00.058 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-07 08:10:02.488 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-52
+2026-10-07 10:45:02.058 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-07 11:25:02.070 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-07 11:48:34.240 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1795
+2026-10-07 13:51:34.964 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-07 15:14:34.608 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-07 15:17:51.673 [INFO] dev=AGV-018 event=RECOVER by=auto duration=888
+2026-10-07 17:01:51.578 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-07 08:16:00.323 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-07 08:16:04.685 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-64
+2026-10-07 09:37:04.405 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-07 09:59:35.468 [INFO] dev=AGV-021 event=RECOVER by=auto duration=644
+2026-10-07 11:39:35.009 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-07 11:59:18.075 [INFO] dev=AGV-021 event=RECOVER by=auto duration=234
+2026-10-07 13:37:18.218 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-08 08:16:00.271 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-08 08:16:03.357 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-41
+2026-10-08 09:17:03.378 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-08 08:09:00.161 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-08 08:09:05.556 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-44
+2026-10-08 11:05:05.008 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-08 11:24:30.954 [INFO] dev=AGV-018 event=RECOVER by=auto duration=643
+2026-10-08 12:10:30.270 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-08 12:14:39.566 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1550
+2026-10-08 13:03:39.278 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-08 08:09:00.619 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-08 08:09:03.351 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-48
+2026-10-08 09:36:03.500 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-08 10:05:25.094 [INFO] dev=AGV-021 event=RECOVER by=auto duration=134
+2026-10-08 11:56:25.433 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-09 08:08:00.045 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-09 08:08:02.789 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-60
+2026-10-09 09:35:02.759 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-09 09:59:37.574 [INFO] dev=AGV-017 event=RECOVER by=auto duration=905
+2026-10-09 10:30:37.114 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-09 08:02:00.967 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-09 08:02:07.152 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-42
+2026-10-09 08:31:07.596 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-09 08:46:17.042 [INFO] dev=AGV-018 event=RECOVER by=auto duration=291
+2026-10-09 10:24:17.920 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-09 10:54:17.215 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-09 11:17:32.362 [INFO] dev=AGV-018 event=RECOVER by=auto duration=240
+2026-10-09 14:00:32.997 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-09 14:06:18.885 [INFO] dev=AGV-018 event=RECOVER by=auto duration=514
+2026-10-09 14:56:18.999 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-09 08:05:00.902 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-09 08:05:05.183 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-70
+2026-10-09 10:10:05.273 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-09 10:34:31.391 [INFO] dev=AGV-021 event=RECOVER by=auto duration=251
+2026-10-09 11:03:31.227 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-09 11:19:43.312 [INFO] dev=AGV-021 event=RECOVER by=auto duration=746
+2026-10-09 12:18:43.228 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-10 08:00:00.675 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-10 08:00:03.336 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-58
+2026-10-10 08:37:03.359 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-10 08:51:11.863 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1421
+2026-10-10 11:28:11.961 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-10 11:37:35.594 [INFO] dev=AGV-017 event=RECOVER by=auto duration=395
+2026-10-10 12:40:35.039 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-10 08:03:00.610 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-10 08:03:05.746 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-59
+2026-10-10 10:14:05.523 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-10 10:34:15.260 [INFO] dev=AGV-018 event=RECOVER by=auto duration=419
+2026-10-10 11:05:15.001 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-10 11:33:16.703 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1132
+2026-10-10 13:28:16.201 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-10 08:11:00.441 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-10 08:11:02.680 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-40
+2026-10-10 11:10:02.679 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-10 11:35:06.519 [INFO] dev=AGV-021 event=RECOVER by=auto duration=645
+2026-10-10 13:14:06.334 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-10 13:24:41.130 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1165
+2026-10-10 14:18:41.430 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-11 08:12:00.693 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-11 08:12:07.178 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-42
+2026-10-11 10:57:07.415 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-11 10:57:37.293 [INFO] dev=AGV-017 event=RECOVER by=auto duration=652
+2026-10-11 12:10:37.804 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-11 12:33:27.476 [INFO] dev=AGV-017 event=RECOVER by=auto duration=689
+2026-10-11 14:46:27.691 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-11 15:03:06.922 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1655
+2026-10-11 16:06:06.290 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-11 16:28:12.343 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1298
+2026-10-11 17:09:12.838 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-11 08:07:00.688 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-11 08:07:04.825 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-63
+2026-10-11 09:04:04.047 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-11 09:20:47.870 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1281
+2026-10-11 09:59:47.466 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-11 08:13:00.907 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-11 08:13:07.199 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-52
+2026-10-11 10:39:07.249 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-11 11:03:05.914 [INFO] dev=AGV-021 event=RECOVER by=auto duration=41
+2026-10-11 11:50:05.224 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-11 12:14:20.475 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1090
+2026-10-11 12:46:20.255 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-11 13:31:20.467 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-12 08:04:00.820 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-12 08:04:05.543 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-49
+2026-10-12 10:56:05.972 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-12 11:11:41.834 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1284
+2026-10-12 13:40:41.850 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-12 15:54:41.761 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-12 18:09:41.769 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-12 18:31:56.784 [INFO] dev=AGV-017 event=RECOVER by=auto duration=597
+2026-10-12 20:07:56.496 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-12 08:20:00.244 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-12 08:20:04.079 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-56
+2026-10-12 09:40:04.343 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-12 09:59:00.141 [INFO] dev=AGV-018 event=RECOVER by=auto duration=195
+2026-10-12 10:57:00.392 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-12 11:21:36.065 [INFO] dev=AGV-018 event=RECOVER by=auto duration=468
+2026-10-12 12:44:36.417 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-12 08:10:00.555 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-12 08:10:05.063 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-57
+2026-10-12 10:17:05.926 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-12 10:41:19.877 [INFO] dev=AGV-021 event=RECOVER by=auto duration=70
+2026-10-12 12:24:19.389 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-13 08:15:00.006 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-13 08:15:04.771 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-61
+2026-10-13 10:22:04.765 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-13 10:49:52.919 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1265
+2026-10-13 12:05:52.224 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-13 12:22:56.398 [INFO] dev=AGV-017 event=RECOVER by=auto duration=89
+2026-10-13 14:08:56.741 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-13 14:25:23.637 [INFO] dev=AGV-017 event=RECOVER by=auto duration=291
+2026-10-13 16:03:23.027 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-13 08:12:00.606 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-13 08:12:06.027 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-49
+2026-10-13 10:04:06.438 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-13 08:04:00.887 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-13 08:04:05.051 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-65
+2026-10-13 10:01:05.216 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-13 10:13:06.900 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1588
+2026-10-13 12:10:06.770 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-13 13:33:06.258 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-14 08:02:00.481 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-14 08:02:02.552 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-47
+2026-10-14 09:16:02.229 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-14 08:20:00.070 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-14 08:20:08.667 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-40
+2026-10-14 08:53:08.972 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-14 08:07:00.204 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-14 08:07:08.636 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-70
+2026-10-14 09:28:08.484 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-14 09:47:53.476 [INFO] dev=AGV-021 event=RECOVER by=auto duration=476
+2026-10-14 11:46:53.262 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-15 08:11:00.171 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-15 08:11:06.986 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-51
+2026-10-15 09:01:06.987 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-15 08:09:00.110 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-15 08:09:06.951 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-70
+2026-10-15 10:56:06.406 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-15 12:06:06.606 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-15 12:28:00.104 [INFO] dev=AGV-018 event=RECOVER by=auto duration=527
+2026-10-15 14:27:00.791 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-15 08:09:00.870 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-15 08:09:07.824 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-51
+2026-10-15 09:51:07.801 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-16 08:01:00.355 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-16 08:01:06.677 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-57
+2026-10-16 08:38:06.663 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-16 09:07:35.842 [INFO] dev=AGV-017 event=RECOVER by=auto duration=890
+2026-10-16 11:32:35.443 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-16 13:23:35.912 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-16 08:14:00.724 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-16 08:14:03.180 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-57
+2026-10-16 09:43:03.827 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-16 12:06:03.446 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-16 12:26:46.330 [INFO] dev=AGV-018 event=RECOVER by=auto duration=579
+2026-10-16 13:48:46.285 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-16 15:10:46.583 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-16 15:24:12.029 [INFO] dev=AGV-018 event=RECOVER by=auto duration=718
+2026-10-16 16:57:12.871 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-16 08:10:00.186 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-16 08:10:05.363 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-64
+2026-10-16 09:57:05.901 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-16 10:07:00.010 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1168
+2026-10-16 12:39:00.087 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-16 12:53:22.568 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1030
+2026-10-16 13:53:22.707 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-17 08:15:00.661 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-17 08:15:07.458 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-55
+2026-10-17 08:56:07.301 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-17 08:07:00.414 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-17 08:07:07.313 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-63
+2026-10-17 10:01:07.566 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-17 10:16:08.563 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1557
+2026-10-17 12:00:08.719 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-17 12:11:05.236 [INFO] dev=AGV-018 event=RECOVER by=auto duration=544
+2026-10-17 13:01:05.323 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-17 13:19:52.706 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1590
+2026-10-17 14:26:52.221 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-17 14:36:48.603 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1513
+2026-10-17 16:13:48.611 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-17 08:09:00.102 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-17 08:09:08.303 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-64
+2026-10-17 10:01:08.309 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-17 10:19:51.280 [INFO] dev=AGV-021 event=RECOVER by=auto duration=289
+2026-10-17 10:54:51.997 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-18 08:01:00.566 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-18 08:01:04.966 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-48
+2026-10-18 10:26:04.893 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-18 10:36:16.490 [INFO] dev=AGV-017 event=RECOVER by=auto duration=991
+2026-10-18 12:02:16.348 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-18 08:05:00.988 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-18 08:05:02.963 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-62
+2026-10-18 08:54:02.410 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-18 09:14:13.702 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1319
+2026-10-18 09:47:13.152 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-18 09:58:05.254 [INFO] dev=AGV-018 event=RECOVER by=auto duration=204
+2026-10-18 10:48:05.782 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-18 11:08:55.633 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1649
+2026-10-18 12:06:55.794 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-18 08:16:00.389 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-18 08:16:05.453 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-41
+2026-10-18 11:06:05.312 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-18 11:08:38.983 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1278
+2026-10-18 11:53:38.640 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-18 12:16:40.160 [INFO] dev=AGV-021 event=RECOVER by=auto duration=196
+2026-10-18 13:16:40.177 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-19 08:17:00.076 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-19 08:17:03.418 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-70
+2026-10-19 11:09:03.298 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-19 11:19:23.289 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1477
+2026-10-19 13:35:23.703 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-19 13:44:54.810 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1643
+2026-10-19 16:44:54.677 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-19 16:52:09.117 [INFO] dev=AGV-017 event=RECOVER by=auto duration=900
+2026-10-19 18:31:09.230 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-19 08:20:00.152 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-19 08:20:04.145 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-44
+2026-10-19 08:57:04.169 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-19 08:09:00.609 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-19 08:09:07.582 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-44
+2026-10-19 10:21:07.479 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-19 10:45:30.965 [INFO] dev=AGV-021 event=RECOVER by=auto duration=854
+2026-10-19 12:14:30.552 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-19 12:17:44.040 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1254
+2026-10-19 13:42:44.752 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-20 08:10:00.618 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-20 08:10:04.093 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-70
+2026-10-20 10:57:04.973 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-20 11:23:40.841 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1406
+2026-10-20 12:27:40.590 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-20 08:01:00.781 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-20 08:01:08.481 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-65
+2026-10-20 10:14:08.185 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-20 12:25:08.992 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-20 12:37:30.341 [INFO] dev=AGV-018 event=RECOVER by=auto duration=866
+2026-10-20 14:19:30.878 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-20 14:34:03.507 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1450
+2026-10-20 16:07:03.833 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-20 16:08:48.090 [INFO] dev=AGV-018 event=RECOVER by=auto duration=961
+2026-10-20 17:18:48.258 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-20 08:10:00.118 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-20 08:10:08.885 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-58
+2026-10-20 08:30:08.473 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-20 08:37:02.370 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1091
+2026-10-20 11:36:02.640 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-20 11:38:17.273 [INFO] dev=AGV-021 event=RECOVER by=auto duration=446
+2026-10-20 14:18:17.949 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-20 14:42:37.124 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1022
+2026-10-20 15:09:37.818 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-20 15:15:31.564 [INFO] dev=AGV-021 event=RECOVER by=auto duration=666
+2026-10-20 15:46:31.565 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-21 08:13:00.095 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-21 08:13:03.934 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-44
+2026-10-21 09:42:03.969 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-21 08:03:00.663 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-21 08:03:08.510 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-66
+2026-10-21 10:33:08.425 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-21 10:49:45.467 [INFO] dev=AGV-018 event=RECOVER by=auto duration=529
+2026-10-21 13:30:45.392 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-21 13:51:42.764 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1070
+2026-10-21 14:38:42.884 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-21 08:02:00.282 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-21 08:02:08.874 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-45
+2026-10-21 09:49:08.273 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-21 09:59:17.305 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1516
+2026-10-21 12:49:17.675 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-21 12:54:51.551 [INFO] dev=AGV-021 event=RECOVER by=auto duration=944
+2026-10-21 15:17:51.340 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-21 15:36:53.466 [INFO] dev=AGV-021 event=RECOVER by=auto duration=802
+2026-10-21 16:47:53.890 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-22 08:06:00.714 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-22 08:06:03.392 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-52
+2026-10-22 10:11:03.325 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-22 10:35:37.390 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1691
+2026-10-22 11:54:37.679 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-22 08:20:00.155 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-22 08:20:05.037 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-40
+2026-10-22 10:48:05.339 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-22 12:14:05.102 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-22 08:16:00.932 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-22 08:16:05.739 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-70
+2026-10-22 10:20:05.076 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-22 10:29:37.638 [INFO] dev=AGV-021 event=RECOVER by=auto duration=723
+2026-10-22 12:27:37.407 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-23 08:20:00.082 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-23 08:20:08.872 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-60
+2026-10-23 10:17:08.641 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-23 10:43:33.893 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1029
+2026-10-23 13:21:33.632 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-23 13:43:35.943 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1431
+2026-10-23 15:16:35.764 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-23 15:20:26.648 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1587
+2026-10-23 16:05:26.170 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-23 16:06:55.332 [INFO] dev=AGV-017 event=RECOVER by=auto duration=124
+2026-10-23 16:43:55.300 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-23 08:11:00.383 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-23 08:11:05.250 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-66
+2026-10-23 10:16:05.698 [ERROR] dev=AGV-018 event=FAULT code=E5501 msg="fault detected"
+2026-10-23 10:22:23.080 [INFO] dev=AGV-018 event=RECOVER by=auto duration=388
+2026-10-23 13:18:23.634 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-23 13:35:52.146 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1224
+2026-10-23 14:54:52.653 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-23 15:04:04.009 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1395
+2026-10-23 17:23:04.693 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-23 17:26:05.967 [INFO] dev=AGV-018 event=RECOVER by=auto duration=934
+2026-10-23 18:40:05.601 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-23 08:09:00.654 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-23 08:09:05.256 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-48
+2026-10-23 09:46:05.393 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-23 10:33:05.390 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-23 10:53:12.716 [INFO] dev=AGV-021 event=RECOVER by=auto duration=635
+2026-10-23 12:28:12.849 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-23 12:38:04.579 [INFO] dev=AGV-021 event=RECOVER by=auto duration=46
+2026-10-23 14:35:04.796 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-24 08:01:00.932 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-24 08:01:06.508 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-47
+2026-10-24 09:19:06.821 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-24 09:41:19.635 [INFO] dev=AGV-017 event=RECOVER by=auto duration=419
+2026-10-24 11:05:19.643 [ERROR] dev=AGV-017 event=FAULT code=E2011 msg="fault detected"
+2026-10-24 11:27:14.040 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1353
+2026-10-24 12:36:14.807 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-24 08:14:00.034 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-24 08:14:06.749 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-59
+2026-10-24 08:57:06.334 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-24 09:03:35.135 [INFO] dev=AGV-018 event=RECOVER by=auto duration=441
+2026-10-24 10:42:35.897 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-24 08:11:00.543 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-24 08:11:06.279 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-41
+2026-10-24 09:36:06.990 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-24 10:02:04.823 [INFO] dev=AGV-021 event=RECOVER by=auto duration=723
+2026-10-24 10:46:04.479 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-25 08:02:00.144 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-25 08:02:08.231 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-40
+2026-10-25 10:44:08.092 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-25 10:45:06.549 [INFO] dev=AGV-017 event=RECOVER by=auto duration=571
+2026-10-25 11:36:06.377 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-25 11:59:32.598 [INFO] dev=AGV-017 event=RECOVER by=auto duration=566
+2026-10-25 13:56:32.110 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-25 14:13:07.634 [INFO] dev=AGV-017 event=RECOVER by=auto duration=81
+2026-10-25 15:54:07.335 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-25 08:19:00.226 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-25 08:19:07.650 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-68
+2026-10-25 09:56:07.119 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-25 09:57:53.504 [INFO] dev=AGV-018 event=RECOVER by=auto duration=653
+2026-10-25 10:46:53.240 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-25 11:40:53.464 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-25 12:06:44.968 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1456
+2026-10-25 13:45:44.429 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-25 08:18:00.760 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-25 08:18:07.906 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-66
+2026-10-25 09:03:07.630 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-25 09:13:09.706 [INFO] dev=AGV-021 event=RECOVER by=auto duration=97
+2026-10-25 11:07:09.454 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-25 11:15:42.371 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1781
+2026-10-25 12:00:42.557 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-25 13:52:42.367 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-26 08:01:00.407 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-26 08:01:04.991 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-64
+2026-10-26 09:29:04.093 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-26 08:06:00.657 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-26 08:06:07.994 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-51
+2026-10-26 08:42:07.805 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-26 08:10:00.249 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-26 08:10:03.578 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-45
+2026-10-26 08:47:03.212 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-26 09:15:18.336 [INFO] dev=AGV-021 event=RECOVER by=auto duration=507
+2026-10-26 10:03:18.807 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-27 08:19:00.002 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-27 08:19:04.148 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-43
+2026-10-27 10:57:04.817 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-27 11:20:07.134 [INFO] dev=AGV-017 event=RECOVER by=auto duration=82
+2026-10-27 11:51:07.366 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-27 08:07:00.602 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-27 08:07:04.178 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-70
+2026-10-27 08:40:04.759 [ERROR] dev=AGV-018 event=FAULT code=E2011 msg="fault detected"
+2026-10-27 08:44:26.065 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1557
+2026-10-27 11:05:26.796 [ERROR] dev=AGV-018 event=FAULT code=E4102 msg="fault detected"
+2026-10-27 11:26:11.462 [INFO] dev=AGV-018 event=RECOVER by=auto duration=253
+2026-10-27 13:00:11.226 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-27 08:19:00.044 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-27 08:19:07.930 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-45
+2026-10-27 09:56:07.658 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-27 10:31:07.867 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-27 10:55:02.502 [INFO] dev=AGV-021 event=RECOVER by=auto duration=251
+2026-10-27 13:08:02.920 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-27 13:29:17.067 [INFO] dev=AGV-021 event=RECOVER by=auto duration=333
+2026-10-27 14:21:17.639 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-27 14:40:30.332 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1488
+2026-10-27 15:58:30.611 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-28 08:16:00.301 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-28 08:16:05.619 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-54
+2026-10-28 09:01:05.873 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-28 09:27:49.738 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1159
+2026-10-28 10:42:49.462 [ERROR] dev=AGV-017 event=FAULT code=E4102 msg="fault detected"
+2026-10-28 12:47:49.847 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-28 13:02:30.097 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1524
+2026-10-28 14:12:30.437 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-28 08:10:00.681 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-28 08:10:04.976 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-59
+2026-10-28 10:31:04.093 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-28 10:34:44.098 [INFO] dev=AGV-018 event=RECOVER by=auto duration=914
+2026-10-28 11:51:44.831 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-28 08:04:00.569 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-28 08:04:02.979 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-52
+2026-10-28 10:47:02.686 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-28 10:59:36.963 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1392
+2026-10-28 13:07:36.991 [ERROR] dev=AGV-021 event=FAULT code=E1042 msg="fault detected"
+2026-10-28 13:18:45.106 [INFO] dev=AGV-021 event=RECOVER by=auto duration=750
+2026-10-28 16:05:45.217 [ERROR] dev=AGV-021 event=FAULT code=E5501 msg="fault detected"
+2026-10-28 16:22:42.867 [INFO] dev=AGV-021 event=RECOVER by=auto duration=489
+2026-10-28 17:09:42.865 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-28 17:14:07.285 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1591
+2026-10-28 18:57:07.231 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-29 08:13:00.865 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-29 08:13:06.838 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-46
+2026-10-29 11:10:06.026 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-29 11:33:03.710 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1728
+2026-10-29 13:01:03.184 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-29 13:27:34.943 [INFO] dev=AGV-017 event=RECOVER by=auto duration=662
+2026-10-29 15:13:34.006 [ERROR] dev=AGV-017 event=FAULT code=E3305 msg="fault detected"
+2026-10-29 15:18:57.673 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1189
+2026-10-29 17:20:57.145 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-29 17:22:29.764 [INFO] dev=AGV-017 event=RECOVER by=auto duration=217
+2026-10-29 18:59:29.220 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-29 08:12:00.429 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-29 08:12:05.161 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-60
+2026-10-29 09:51:05.795 [ERROR] dev=AGV-018 event=FAULT code=E3305 msg="fault detected"
+2026-10-29 12:43:05.904 [ERROR] dev=AGV-018 event=FAULT code=E1042 msg="fault detected"
+2026-10-29 12:48:57.632 [INFO] dev=AGV-018 event=RECOVER by=auto duration=1575
+2026-10-29 13:24:57.690 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-29 08:02:00.278 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-29 08:02:05.434 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-49
+2026-10-29 10:57:05.424 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-29 11:23:21.116 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1079
+2026-10-29 13:11:21.113 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-29 13:35:00.498 [INFO] dev=AGV-021 event=RECOVER by=auto duration=1244
+2026-10-29 16:09:00.046 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-29 16:29:57.007 [INFO] dev=AGV-021 event=RECOVER by=auto duration=142
+2026-10-29 17:25:57.308 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule
+2026-10-30 08:06:00.785 [INFO] dev=AGV-017 event=BOOT msg="system start, fw=1.2.3"
+2026-10-30 08:06:03.261 [INFO] dev=AGV-017 event=ONLINE net=wifi rssi=-46
+2026-10-30 09:49:03.007 [ERROR] dev=AGV-017 event=FAULT code=E1042 msg="fault detected"
+2026-10-30 10:04:14.132 [INFO] dev=AGV-017 event=RECOVER by=auto duration=389
+2026-10-30 12:01:14.720 [ERROR] dev=AGV-017 event=FAULT code=E5501 msg="fault detected"
+2026-10-30 12:20:48.684 [INFO] dev=AGV-017 event=RECOVER by=auto duration=1736
+2026-10-30 13:35:48.073 [INFO] dev=AGV-017 event=SHUTDOWN reason=schedule
+2026-10-30 08:12:00.882 [INFO] dev=AGV-018 event=BOOT msg="system start, fw=1.2.3"
+2026-10-30 08:12:07.446 [INFO] dev=AGV-018 event=ONLINE net=wifi rssi=-69
+2026-10-30 09:40:07.943 [INFO] dev=AGV-018 event=SHUTDOWN reason=schedule
+2026-10-30 08:02:00.882 [INFO] dev=AGV-021 event=BOOT msg="system start, fw=1.2.3"
+2026-10-30 08:02:04.439 [INFO] dev=AGV-021 event=ONLINE net=wifi rssi=-52
+2026-10-30 10:05:04.296 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-30 10:06:16.175 [INFO] dev=AGV-021 event=RECOVER by=auto duration=695
+2026-10-30 13:04:16.851 [ERROR] dev=AGV-021 event=FAULT code=E4102 msg="fault detected"
+2026-10-30 13:17:07.447 [INFO] dev=AGV-021 event=RECOVER by=auto duration=210
+2026-10-30 14:04:07.446 [ERROR] dev=AGV-021 event=FAULT code=E2011 msg="fault detected"
+2026-10-30 14:22:30.405 [INFO] dev=AGV-021 event=RECOVER by=auto duration=191
+2026-10-30 16:01:30.226 [ERROR] dev=AGV-021 event=FAULT code=E3305 msg="fault detected"
+2026-10-30 16:07:44.522 [INFO] dev=AGV-021 event=RECOVER by=auto duration=186
+2026-10-30 17:58:44.116 [INFO] dev=AGV-021 event=SHUTDOWN reason=schedule

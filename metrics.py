@@ -106,19 +106,3 @@ print()
 print(f'未闭合会话: {len(unclosed)}段(未计入总在线时长)')
 if unclosed:
     print(pd.DataFrame(unclosed).to_string(index=False))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
