@@ -17,7 +17,7 @@ unclosed = []                                       # 存储未闭合会话：�
 for device,group in df.groupby('device'):           # 一台设备一台设备地看
     last_fault_time = None                          # 记住这次故障开始时间
     boot_at = None                                  # 记住这次开机时间
-    fault_count = 0                                 # 统计每台设备的故障次数
+    fault_count = 0                                 # 本段连续故障内的 FAULT 行数（RECOVER/SHUTDOWN 时清零）
 
     for index,row in group.iterrows():                # 一条一条往下看
         e = row['event']
@@ -53,7 +53,7 @@ for device,group in df.groupby('device'):           # 一台设备一台设备�
         prev_ts = row['timestamp']
     if boot_at is not None:
         unclosed.append({'设备': device, '开机时间': boot_at,
-                        '观测终点': group['timestamp'].iloc[-1], '原因':'日志结束'})                             # 清空开机时间
+                        '观测终点': group['timestamp'].iloc[-1], '原因':'日志结束'})                             # 这台设备开机之后一直没关机，日志到头了——那这段开机时长没有终点，不能算。
 
 ######################### 统计输出结果 #########################
 

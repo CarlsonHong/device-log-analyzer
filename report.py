@@ -59,22 +59,22 @@ def build_events(df):
     rows = []
 
     for dev , g in df.groupby('device'):                # 一台设备一组
-        fault_row = []                                  # 空盒子
+        fault_row = []                                  # 一组新的空盒子
 
-        for _ , r in g.iterrows():                      # _是行号，用不上
+        for _ , r in g.iterrows():                      # _是行号，用不上，iterrows()把一张表变成一行一行吐，吐一次给两样东西，所以要用_和r来接收
             if r['event'] == 'FAULT':
                 fault_row.append(r)                     # 是故障，先攒着
-            elif fault_row:
+            elif fault_row:                             # 判断fault_row中是空还是非空，只有非空才能进入，然后打包成一个字典，最后再清空fault_row
                 rows.append(make_event(dev , fault_row , r))
                 fault_row = []                          # 换一个盒子
 
 
-        if fault_row:
+        if fault_row:                           # for循环扫完发现还有fault_row非空，说明是未修复的故障，然后append输出一个None收尾，进入make_event中的closing_row is None
             rows.append(make_event(dev , fault_row , None))         
 
     ev = pd.DataFrame(rows)
-    ev = ev.sort_values(['设备','首条FAULT']).reset_index(drop=True)
-    ev.insert(0 , '事件号' , range(1,len(ev) + 1))
+    ev = ev.sort_values(['设备','首条FAULT']).reset_index(drop=True)    # 按设备分块，块内按时间升序
+    ev.insert(0 , '事件号' , range(1,len(ev) + 1))                      # 给每行提供一个可引用的编号
 
     print('事件数:',len(ev),'FAULT条数和:',ev['FAULT条数'].sum())
     print('状态:',ev['状态'].value_counts().to_dict())
