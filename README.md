@@ -13,22 +13,15 @@
 | D4 | `report.py`：三张表 + 两张图（明细 / 每日汇总 / 错误码统计） | 完成 |
 | D5 | `analyze.py`：三脚本合并为单文件，一条命令跑完；10 项核对内置 | 完成 |
 | D6 | `notes/format_diff.md`：syslog 对照实验，实测 0/1001 匹配、退出码 3 | 完成 |
-| D7 | 90 秒讲解 + README 补「最难的点」 | 未开始 |
+| D7 | README「最难的点」+ 口径修正（BOOT 边界 / 未闭合单列 / 开机次数）+ 90 秒稿 | 完成 |
 
-
-## 怎么跑
-
-```bash
-python3 parse.py      # 生成 records.csv
-python3 metrics.py    # 读取 records.csv，打印指标
-python3 analyze.py -i device.log -o output/report.xlsx
-```
 
 ## 目录结构
 
 ```
 device-log-analyzer/
 ├── analyze.py          # 主程序：解析 → 切事件 → 指标 → 三表两图 → 核对
+├── requirements.txt    # 依赖：pandas / matplotlib / openpyxl
 ├── gen_log.py          # 模拟日志生成器（固定 seed；重跑会覆盖 device.log）
 ├── device.log          # 原始日志（模拟数据，587 行）
 ├── device.gen.bak      # 回归基线副本，别删
@@ -36,20 +29,37 @@ device-log-analyzer/
 │   ├── report.xlsx
 │   ├── fig1_daily_faults.png
 │   └── fig2_code_distribution.png
+├── notes/
+│   ├── format_diff.md  # D6：syslog 格式对照实验（1001 行 → 0 匹配）
+│   ├── design.md       # 设计决策：每个选择为什么这么定、最不确定什么
+│   └── summary.md      # 一页纸摘要：1 分钟读完
 ├── parse.py / metrics.py / report.py   # D2~D4 三件套，已归档，不参与运行
-├── PROJECT_STATE.md
-├── README.md
-└── design.md
+├── PROJECT_STATE.md    # 过程日志：做到哪、哪些方案试过不要了
+└── README.md           # 使用说明 + 口径 + 结论
 
 ```
 
 ## 快速开始
 
 ```bash
-python3 parse.py      # device.log -> records.csv
-python3 metrics.py    # records.csv -> 四个指标（打印，不落盘）
-python3 gen_log.py                                   # 造样本，会覆盖 device.log
-python3 analyze.py -i device.log -o output/report.xlsx
+python3 analyze.py -i device.log -o output/report.xlsx   # 主程序，一条命令跑完
+```
+历史版本（D2~D4，已归档，不参与运行）：`parse.py` → `metrics.py` → `report.py`，按顺序执行可在旧环境复现三件套流程。
+
+## 适用范围
+
+只处理一种格式：`时间 [级别] dev=xxx event=xxx 其余`（五段固定位置 + `event` 为 BOOT/ONLINE/FAULT/RECOVER/SHUTDOWN 之一）。
+
+不是通用日志分析器。换格式（syslog / nginx / JSON）第一段就错位，解析 0 行、退出码 3、不产出文件——这是刻意的，见「边界验证」。
+
+## 拿到一份新日志，按这个顺序做
+
+```bash
+head -3 new.log                      # ① 先看格式对不对，不对就别跑了
+cat log/*.log > all.log              # ② 多文件合并（脚本内部会按设备+时间排序）
+wc -l all.log                        # ③ 探规模：几千行随便跑，十万行以上注意内存
+python3 analyze.py -i all.log -o report.xlsx
+echo $?                              # ④ 0=正常 3=一行没解析出来 1=窗口倒置 2=参数错
 ```
 
 ## 日志格式
@@ -62,6 +72,8 @@ python3 analyze.py -i device.log -o output/report.xlsx
 ```
 
 事件类型：BOOT / ONLINE / FAULT / RECOVER / SHUTDOWN。其中 ONLINE 不参与四项指标，仅为设备心跳保留。
+
+> records.csv 自 D5 起已取消（解析结果在内存里直接传给下游）。下列列结构仅作历史说明，D2~D4 三件套仍按此格式工作。
 
 records.csv 固定 12 列 = 4 个固定字段（ts level device_id event）+ raw_extra + 7 个从 extra 展开的 key（msg net rssi code by duration reason）。
 
@@ -78,7 +90,7 @@ records.csv 固定 12 列 = 4 个固定字段（ts level device_id event）+ raw
 | MTTR      | 事件首条 FAULT → 该事件的 RECOVER；中间无 RECOVER 的连续 FAULT 合并为一个事件 | 分钟 | 分母是**事件**（148），不是行（169）           |
 | 未修复故障挂起时长 | 首条 FAULT → SHUTDOWN，**下界**，不计入 MTTR                     | 分钟 | 6 起；故障后未出现 RECOVER，真实修复时长未知且 ≥ 该值 |
 | Top5 错误码  | FAULT 行按 code 计数，倒序取 5                                  | 行  | 与故障次数同口径，含未修复与连续重复上报              |
-| 每日在线时长    | BOOT → 下一条 SHUTDOWN 的墙钟区间，不扣减故障时段                       | 小时 | 跨零点会话的处理见「已知限制」                   |
+| 每日在线时长 | BOOT → 下一条 SHUTDOWN 的墙钟区间，不扣减故障时段 | 小时 | **只算已闭合会话**；跨零点按自然日切成两段；未闭合段单列、不进汇总 |
 
 对账等式（每次运行都必须成立）：
 
@@ -88,8 +100,9 @@ records.csv 固定 12 列 = 4 个固定字段（ts level device_id event）+ raw
 
 ### 在线时长表的读数说明
 
-- 总计行的「在线天数」= **去重日历天数**（30），不是上方三行相加（90）——三台设备同日在线只计 1 天。
-- 日均 = 总在线时长 ÷ 该行在线天数。设备行分母为该设备有记录天数，总计行分母为日历天数；两者当前都是 30，故分项日均相加恰好等于总计日均，换数据后不保证。
+- 总计行的「在线天数」= **统计窗口天数**（30），不是上方三行相加（90）。
+- 日均 = 该行总在线时长 ÷ 窗口天数。设备行是"这台设备平均每天在线多久"，总计行是"三台合计平均每天在线多久"（14.91），两者不同义，不要相加。
+- **只统计已闭合会话（BOOT→SHUTDOWN）**。开机后没有关机记录的会话，时长未知，单列在总计块下方，不进任何汇总。
 - 合计按未舍入原值计算，与分项四舍五入相加可能差 0.01（本数据 447.40 vs 447.41）。
 
 ## 输出长什么样
@@ -104,12 +117,12 @@ records.csv 固定 12 列 = 4 个固定字段（ts level device_id event）+ raw
 
 对账只认这两条线，不认行数：
 
-​```
+```
 Σ明细.FAULT条数 = Σ每日汇总.故障-* = 错误码统计行数 = 图1 的 y 和 = 图2 的柱高 = 169
 Σ每日汇总.在线-* = 447.40
-​```
+```
 
-「每日汇总」的总计块在数据区下方 `A34:E38`：表头在第 34 行、三台设备 35~37、总计 38。「在线天数」写 30 是去重日历天数，不是上面三行相加的 90；「日均」留空，因为 447.40÷30=14.91 和单台的 4.86 不是同一个意思。
+「每日汇总」的总计块在数据区下方 `A34:E38`：表头在第 34 行、三台设备 35~37、总计 38。「在线天数」写 30 是统计窗口天数（不是上面三行相加的 90）；「日均」= 该行总时长 ÷ 30，总计行显示 14.91 表示三台合计平均每天在线 14.91 小时，与单台的 4.86 不同义，不要相加。
 
 两张图：
 
@@ -133,12 +146,56 @@ records.csv 固定 12 列 = 4 个固定字段（ts level device_id event）+ raw
 本数据集错误码仅 5 类，故 Top5 即全量；代码仍按 `head(5)` 实现，换数据后自动生效。
 > 表里 `已修复 163` 是**行**口径（169 − 6 未修复行），明细表的 `已修复 148` 是**事件**口径。163 − 148 = 15，正好是被连续故障合并掉的行。两个数都对，混用就错。
 
+## 最难的点：让同一份日志在四张表里说同一件事
+
+代码 5 天写完，剩下 2 天全在解决一个问题：**同一份日志，不同的表给出不同的答案**。
+
+### 第一次：169、154、148 三个数
+
+日志有 169 条 FAULT 行，明细表 154 行，MTTR 说 148 组。
+
+第一反应是"哪里算错了"。实际三个数都对：
+
+    169 FAULT 行 = 148 已修复事件 + 6 未修复事件 + 15 行被连续故障合并
+
+- 15 行：同一次故障连续上报 2~3 条，只算一次
+- 6 起：到关机都没等到 RECOVER，没有修复时间，不能进 MTTR
+
+三个数各自成立，但必须能互相解释。解释不了，就是三个 bug。
+
+### 第二次：事件表 3 条，MTTR 2 组
+
+用构造数据（两台设备、跨夜故障）测出来的：
+
+| 表 | 结果 |
+| --- | --- |
+| 事件表 | 3 条：2 已修复 + 1 未修复 |
+| MTTR | 2 组 |
+| 未修复挂起 | 0 段 |
+
+3 ≠ 2 + 0。差的那 1 条是"FAULT 之后等到的是 BOOT 不是 RECOVER"——重启不算修复，所以状态是"未修复"；但它有结束时间，又不属于"挂起"（挂起要求有 SHUTDOWN）。这是第三类，任何一格都装不下。
+
+同期还发现 MTTR 把跨重启的两次故障连成了一段（1465.8 分钟），因为指标聚合在 BOOT 时没清 `last_fault_time`。**事件表按 BOOT 切开了，指标层没切，两层用了两套边界。**
+
+### 第三次：11.96 和 10.68
+
+同一份 Excel，每日汇总在线合计 11.96 小时，按设备汇总 10.68 小时，差 1.28。
+
+差的那段是"开机后只写了 FAULT 就再无日志，次日直接 BOOT"：从开机到最后一条日志有 1.28 小时可证，之后是空白。每日汇总按"当天最后一行"当终点，把它算进去了；按设备汇总要等 SHUTDOWN，没算。两个数单独看都不错，摆在同一份报表里就是错。
+
+### 结论
+
+口径的难点不在"算得对不对"，在"几处算法是否互相承认"。
+
+代码写错会报错、会漏数据，一测就知道。口径不一致不报错：每张表单独看都合理，只有并排看才发现打架。而并排看，只有人能做。
+
+所以这个项目里代码是一次性的，对账是每天都要做的。
 
 ## 内置核对
 
 每次运行自动比 10 项：明细 4 项（行数 / FAULT 条数和 / 已修复 / 未修复）+ 每日汇总 3 项（行数 / 在线和 / 故障和）+ 错误码表 1 项 + 两张图的 y 值总和。
 
-这 10 项是"搬运没搬错"的证据，不是"口径正确"的证明。换一份真实数据，除第 5、6 项（行数、在线和）外大多会显示不符，那是预期行为，不是 bug。
+这 10 项是"搬运没搬错"的证据，不是"口径正确"的证明。期望值写死在代码里（对应本仓库 device.log），**换任何一份数据都会全部显示不符**——那是预期行为，不是 bug。判断报表对不对，看「指标口径」那节的三个等式，不看这里。
 
 退出码：`0` 正常 / `1` 窗口倒置 / `2` 参数或路径错 / `3` 解析出 0 行 / `4` `--strict` 下核对不符。
 
@@ -166,8 +223,8 @@ device.log 由 gen_log.py 模拟生成，格式参照真实 AGV/物联网设备�
 ## 踩坑记录
 
 **正则里的方括号必须转义。** 日志行首是 `[INFO]`，而字符类 `[` `]` 在正则里是元字符，直接写会被当成字符类解析。必须写成 `\[` `\]`。这条正则若经过编辑器或 Markdown 复制，反斜杠容易被吃掉一层，表现是 **587 行全部匹配失败、未匹配数等于总行数**——出现这个现象先查正则，不是数据问题。
-**空表没有 .dt。**&#8203; 日志里一条 FAULT 都没有时，`pd.DataFrame(columns=[...])` 建出的"收尾时间"是 object 类型，取 `.dt.normalize()` 会抛 `AttributeError: Can only use .dt accessor with datetimelike values`。判空必须放在取 `.dt` 之前。
-**没有 FAULT 就没有 code 列。**&#8203; 解析器只在遇到 `code=` 时才建这一列，整份日志没有 FAULT 时下游 `df[["timestamp","device","code"]]` 直接 KeyError。解法是在 `load_records` 末尾统一补齐 code/dur/fw/reason，别在 parse_line 或各下游函数里补。
+**空表没有 .dt。** 日志里一条 FAULT 都没有时，`pd.DataFrame(columns=[...])` 建出的"收尾时间"是 object 类型，取 `.dt.normalize()` 会抛 `AttributeError: Can only use .dt accessor with datetimelike values`。判空必须放在取 `.dt` 之前。
+**没有 FAULT 就没有 code 列。** 解析器只在遇到 `code=` 时才建这一列，整份日志没有 FAULT 时下游 `df[["timestamp","device","code"]]` 直接 KeyError。解法是在 `load_records` 末尾统一补齐 code/dur/fw/reason，别在 parse_line 或各下游函数里补。
 
 
 ## 已知限制
@@ -182,6 +239,10 @@ records.csv 已取消。D5 起解析结果在内存里直接传给下游，不�
 
 事件表用 iterrows 逐行累积，未做向量化。2 万行（40 份样本拼接）可正常跑完；到几十万行需实测，瓶颈在内存而非 CPU。
 
-**不支持异构日志格式。**&#8203; 解析器按 `时间 [级别] dev= event=` 五段固定位置切分，换一种格式（syslog / nginx / JSON）第一段就错位。实测本机 syslog 1001 行：解析 0 行，退出码 3，不产出文件。这不是缺陷——syslog 没有 BOOT/FAULT/RECOVER，四个指标里三个没有定义。详见 `notes/format_diff.md`。
+**不支持异构日志格式。** 解析器按 `时间 [级别] dev= event=` 五段固定位置切分，换一种格式（syslog / nginx / JSON）第一段就错位。实测本机 syslog 1001 行：解析 0 行，退出码 3，不产出文件。这不是缺陷——syslog 没有 BOOT/FAULT/RECOVER，四个指标里三个没有定义。详见 `notes/format_diff.md`。
 
+**BOOT 是故障生命周期边界。** FAULT 之后等到的若是 BOOT 而不是 RECOVER，不算修复：状态记"未修复"，但保留时长（BOOT − 首条 FAULT）。这类事件不计入 MTTR、也不计入挂起，故事件表总条数 ≠ MTTR 条数 + 挂起条数。本数据 0 例，已用构造数据验证。指标聚合层同样在 BOOT 时清空 `last_fault_time` / `fault_count`，否则跨重启的两次故障会被算成一段。
 
+**未闭合会话不参与任何汇总。** 开机后没等到 SHUTDOWN 的会话，只能确认"至少运行了多久"，终点未知。它出现在明细和总计块下方的独立块里，不计入每日在线、不计入按设备汇总、不计入日均。
+
+**开机次数按 BOOT 行计，不按已关机会话计。** 未闭合的那次开机也是开机，按会话数会少算。

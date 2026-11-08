@@ -342,7 +342,7 @@ def print_metrics(m: dict, days: int) -> None:
         table.index.name = "设备"
         print("\n" + table.to_string())
         print(f"注：「在线天数」= 该设备有已闭合在线的天数；总计行取统计窗口 {days} 天，"
-              f"日均留空。")
+              f"「日均」= 该行总时长 ÷ {days} 天（总计行为三台合计）。")
 
     unclosed = m["unclosed"]
     print(f"\n未闭合会话: {len(unclosed)} 段（下界，不计入任何在线汇总）")
