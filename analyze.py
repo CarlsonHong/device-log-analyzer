@@ -198,8 +198,11 @@ def build_online_detail(df: pd.DataFrame) -> pd.DataFrame:          # BOOT——
             add_segment(boot_at, g["timestamp"].iloc[-1], dev, "是")
 
     online = pd.DataFrame(rows, columns=["日期", "device", "hours", "未闭合"])
-    print(f"在线明细 {len(online)} 行  总时长 {online['hours'].sum():.2f}h  "
-          f"未闭合 {(online['未闭合'] == '是').sum()} 段")
+    closed_h = online.loc[online["未闭合"] == "否", "hours"].sum()
+    open_h = online.loc[online["未闭合"] == "是", "hours"].sum()
+    print(f"在线明细 {len(online)} 行  已闭合 {closed_h:.2f}h  "
+          f"未闭合 {open_h:.2f}h(下界·不进汇总)  "
+          f"未闭合 {int((online['未闭合'] == '是').sum())} 行")
     return online
 
 # 四、指标
@@ -226,6 +229,10 @@ def compute_metrics(df: pd.DataFrame) -> dict:          # # 逐设备扫一遍�
                                      "观测终点": prev_ts or boot_at,
                                      "原因": "未关机又开机"})
                 boot_at = row["timestamp"]
+                # BOOT 是设备生命周期边界：上一段故障到此为止。
+                # 不清的话，跨重启的那次 RECOVER 会把两次开机之间的空白算进 MTTR
+                last_fault_time = None
+                fault_count = 0
 
             elif e == "FAULT":
                 fault_count += 1
@@ -263,6 +270,10 @@ def compute_metrics(df: pd.DataFrame) -> dict:          # # 逐设备扫一遍�
 
     top5 = (df.loc[df["event"] == "FAULT", "code"]
             .value_counts().head(5))
+    
+    # 开机次数按 BOOT 行计，不能按已关机会话计：未闭合的那次开机也是开机
+    boot_count = df.loc[df["event"] == "BOOT", "device"].value_counts().to_dict()
+
 
     return {
         "n_faults": n_faults,
@@ -272,10 +283,11 @@ def compute_metrics(df: pd.DataFrame) -> dict:          # # 逐设备扫一遍�
         "hanging": hanging,
         "uptime_detail": uptime_detail,
         "unclosed": unclosed,
+        "boot_count": boot_count,
     }
 
 
-def print_metrics(m: dict) -> None:         # 控制台打账：故障次数 / MTTR / 悬挂 / 每台设备在线表
+def print_metrics(m: dict, days: int) -> None:
     print("\n" + "=" * 62)
     print(" 指标")
     print("=" * 62)
@@ -300,33 +312,40 @@ def print_metrics(m: dict) -> None:         # 控制台打账：故障次数 / M
     h = pd.Series(m["hanging"]) / 60
     if len(h):
         print(f"未修复挂起: {len(h)} 段   均值 {h.mean():.1f}   中位 {h.median():.1f}   "
-              f"最大 {h.max():.1f}   （下界·不计入 MTTR）")
+              f"最大 {h.max():.1f}   （下界·不计入 MTTR）")                            
 
-    detail = m["uptime_detail"]
-    if detail:
-        up = pd.DataFrame(detail)
+    boot_cnt = m["boot_count"]
+    if boot_cnt:
+        idx = sorted(boot_cnt)
+        # 已关机会话可能为空（全部未闭合），要兜住
+        if m["uptime_detail"]:
+            up = pd.DataFrame(m["uptime_detail"])
+            total = up.groupby("device")["hour"].sum().reindex(idx, fill_value=0.0)
+            on_days = up.groupby("device")["date"].nunique().reindex(idx, fill_value=0)
+        else:
+            total = pd.Series(0.0, index=idx)
+            on_days = pd.Series(0, index=idx)
+
         table = pd.DataFrame({
-            "开机次数": up.groupby("device").size(),
-            "在线天数": up.groupby("device")["date"].nunique(),
-            "总在线时长(小时)": up.groupby("device")["hour"].sum().round(2),
-            "日均在线(小时)": up.groupby("device")["hour"].mean().round(2),
+            "开机次数": pd.Series(boot_cnt).reindex(idx).astype(int),
+            "在线天数": on_days.astype(int),
+            "总在线时长(小时)": total.round(2),
+            # 日均分母用统计窗口天数，不是在线天数
+            "日均在线(小时)": (total / max(days, 1)).round(2),
         })
-        # 总计行：在线天数按去重日历天数，不是各行相加
         table.loc["总计"] = {
-            "开机次数": table["开机次数"].sum(),
-            "在线天数": up["date"].nunique(),
-            "总在线时长(小时)": round(up["hour"].sum(), 2),
-            "日均在线(小时)": round(up["hour"].sum() / max(up["date"].nunique(), 1), 2),
+            "开机次数": int(table["开机次数"].sum()),
+            "在线天数": days,
+            "总在线时长(小时)": round(float(total.sum()), 2),
+            "日均在线(小时)": round(float(total.sum()) / max(days, 1), 2),
         }
-        table["开机次数"] = table["开机次数"].astype(int)
-        table["在线天数"] = table["在线天数"].astype(int)
         table.index.name = "设备"
         print("\n" + table.to_string())
-        print(f"注：总计行「在线天数」= 去重日历天数 {up['date'].nunique()} 天，"
-              f"非上方各行相加。")
+        print(f"注：「在线天数」= 该设备有已闭合在线的天数；总计行取统计窗口 {days} 天，"
+              f"日均留空。")
 
     unclosed = m["unclosed"]
-    print(f"\n未闭合会话: {len(unclosed)} 段（未计入已关机在线时长）")
+    print(f"\n未闭合会话: {len(unclosed)} 段（下界，不计入任何在线汇总）")
     if unclosed:
         print(pd.DataFrame(unclosed).to_string(index=False))
 
@@ -340,7 +359,9 @@ def build_daily(events: pd.DataFrame, online: pd.DataFrame,
                         columns=["日期", "device"])
 
     # 填在线时长：同一天同一台可能有多段，sum 合并成一行
-    on = online.groupby(["日期", "device"], as_index=False)["hours"].sum()
+    # 只计入已闭合会话；未闭合段只是下界，单独列示，不进任何汇总
+    closed = online[online["未闭合"] == "否"]
+    on = closed.groupby(["日期", "device"], as_index=False)["hours"].sum()
     skel = skel.merge(on, on=["日期", "device"], how="left")
     skel["hours"] = skel["hours"].fillna(0.0)
 
@@ -381,10 +402,23 @@ def build_daily(events: pd.DataFrame, online: pd.DataFrame,
     f_cols = [c for c in daily.columns if c.startswith("故障")]
     r_cols = [c for c in daily.columns if c.startswith("恢复")]
     print(f"每日汇总 {daily.shape[0]} 行 * {daily.shape[1]} 列  "
-          f"在线和 {daily[on_cols].values.sum():.2f}  "
+          f"在线和 {daily[on_cols].values.sum():.2f}(仅已闭合)  "
           f"故障和 {daily[f_cols].values.sum()}  "
           f"恢复和 {daily[r_cols].values.sum()}")
     return daily
+
+# 未闭合会话明细块：只有下界，明确不进上方任何汇总
+def build_unclosed_block(online: pd.DataFrame) -> List[list]:
+    unc = online[online["未闭合"] == "是"].copy()
+    if unc.empty:
+        return []
+    rows = [["未闭合会话（下界·不计入上方汇总）", "", ""],
+            ["设备", "日期", "至少在线(小时)"]]
+    for _, r in unc.sort_values(["日期", "device"]).iterrows():
+        rows.append([r["device"], r["日期"].strftime("%Y-%m-%d"),
+                     round(float(r["hours"]), 2)])
+    rows.append(["合计", "", round(float(unc["hours"].sum()), 2)])
+    return rows
 
 # 总计块的数据：每台设备 + 总计行
 def build_summary(daily: pd.DataFrame, boot: Dict[str, int],
@@ -406,10 +440,10 @@ def build_summary(daily: pd.DataFrame, boot: Dict[str, int],
 
     grand = daily[on_cols].values.sum()
     rows.append(["总计",
-                 sum(r[1] for r in rows[1:]),
-                 len(daily),                            # 日历天数
-                 round(grand, 2),
-                 None])                                 # 留空：合计日均容易被误读
+                sum(r[1] for r in rows[1:]),
+                len(daily),
+                round(grand, 2),
+                round(grand / len(daily), 2)])         # 全部设备合计 / 窗口天数
     return rows
 
 # 六、写Excel
@@ -435,7 +469,7 @@ def style_sheet(ws, header_bold: bool = True) -> None:      # 表头加粗灰底
 # 三张sheet配置，格式按D4的列位置写（列号改变时：此处也要改）
 def write_excel(detail: pd.DataFrame, daily: pd.DataFrame, code: pd.DataFrame,
                 boot: Dict[str, int], devices: Sequence[str],
-                xlsx: Path) -> None:
+                xlsx: Path, unclosed_rows: Optional[List[list]] = None) -> None:
     xlsx.parent.mkdir(parents=True, exist_ok=True)
 
     with pd.ExcelWriter(xlsx, engine="openpyxl") as writer:
@@ -475,6 +509,17 @@ def write_excel(detail: pd.DataFrame, daily: pd.DataFrame, code: pd.DataFrame,
                     cell.fill = PatternFill("solid", fgColor="D9D9D9")
                 elif j == 3:                    # 总在线时长两位小数
                     cell.number_format = "0.00"
+                            # 未闭合会话块：写在总计块下方，标下界、说明不进汇总
+        if unclosed_rows:
+            ur = start_row + len(rows) + 2
+            for i, vals in enumerate(unclosed_rows):
+                for j, v in enumerate(vals):
+                    cell = ws.cell(row=ur + i, column=1 + j, value=v)
+                    if i == 0:                  # 块标题：浅黄底加粗
+                        cell.font = Font(bold=True)
+                        cell.fill = PatternFill("solid", fgColor="FFF2CC")
+                    elif i >= 2 and j == 2:     # 小时数两位小数
+                        cell.number_format = "0.00"
 
         # 错误码统计：整表加筛选
         ws = wb["错误码统计"]
@@ -651,11 +696,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     # ⑤ 指标
     metrics = compute_metrics(df)
-    print_metrics(metrics)
+    print_metrics(metrics, len(daily))
 
     # ⑥ 落盘
     boot = df[df["event"] == "BOOT"].groupby("device").size().to_dict()
-    write_excel(events, daily, code, boot, devices, out)
+    write_excel(events, daily, code, boot, devices, out,
+                build_unclosed_block(online))
 
     codes = ([c.strip() for c in args.codes.split(",") if c.strip()]
              if args.codes else list(code["错误码"].value_counts().index))
